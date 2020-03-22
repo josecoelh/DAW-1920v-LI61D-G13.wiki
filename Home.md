@@ -506,6 +506,7 @@ PUT /project/:id/issue/:issueId/label/:label
 
 ```http
 DELETE /project/:id/issue/:issueId/label/:label
+```
 
 - Request:
   - Path parameters:
