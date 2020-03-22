@@ -314,7 +314,7 @@ DELETE /project/:id/issue/:issueId
 ## Insert an Issue
 
 ```http
-POST /project/:id/issue/:issueId
+POST /project/:id/issue
 ```
 
 - Request:
