@@ -601,6 +601,38 @@ DELETE /project/:id/issue/:issueId/comment/:commentId
 
 ---
 
+## Get a Comment
+
+```http
+GET /project/:id/issue/:issueId/comment/:commentId
+```
+
+- Request:
+ - Path parameters:
+    - id - The Project identifier
+    - issueId - The issue identifier
+    - commentId - the comment to remove
+ - Body: none
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+
+    ```json
+     {
+          "value": "issue comment",
+          "id": "Comment UUID",
+          "date": "Comment post date"
+       }
+```
+
+
+- Errors:
+    - 400 and 404 (see Common Error Handling section)
+
+---
+
 ## Common Error Handling
 
 This section describes the error handling that is done in every endpoint that produces these erros. This is presented in a separate section to avoid repeating these descriptions wherever it applies.
