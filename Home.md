@@ -286,6 +286,7 @@ PUT /project/:id/issue
 
 ```http
 DELETE /project/:id/issue/:issueId
+```
 
 - Request:
   - Path parameters:
