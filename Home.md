@@ -569,7 +569,7 @@ PUT /project/:id/issue/:issueId/comment
     - 404 (see Common Error Handling section)
 ---
 
-## Remove a Label from an Issue
+## Remove a comment from an Issue
 
 ```http
 DELETE /project/:id/issue/:issueId/comment/:commentId
@@ -598,7 +598,37 @@ DELETE /project/:id/issue/:issueId/comment/:commentId
   - Errors:
     - 404 (see Common Error Handling section)
 
+---
 
+## Common Error Handling
+
+This section describes the error handling that is done in every endpoint that produces these erros. This is presented in a separate section to avoid repeating these descriptions wherever it applies.
+
+Every error response has an `application/json` body with the content described for each error.
+
+### 400 - Bad request
+
+Every time the request contains a URI with and invalid QueryString or a Body with invalid Json content for that specific request, the response has a 400 status code with the following sample body:
+
+- Body:
+
+  ```json
+      {
+       TODO
+      }
+  ```
+
+### 404 - Not found
+
+Every time the request contains a URI for a resource not managed by the API, the response has a 404 status code with the following sample body.
+
+- Body:
+
+  ```json
+      {
+       TODO
+      }
+  ```
 
 
 
