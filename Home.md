@@ -260,7 +260,7 @@ PUT /project/:id/issue
 		"value" : "Issue value"
 		
 	}
-}
+     }
     ```
 
 - Response:
