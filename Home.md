@@ -98,8 +98,6 @@ GET /project/:id
                 },
             ]
         }
-    ]
-}
 
 
 - Errors:
@@ -146,5 +144,141 @@ PUT /project/:id
 
   - Errors:
     - 400 and 404 (see Common Error Handling section)
-  
+
+---
+
+## Delete a Project
+
+```http
+DELETE /project/:id
+```
+
+- Request:
+  - Path parameters:
+    - id - The project identifier
+  - Content-Type: application/json
+  - Body: none
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "project location",
+        "details": "Project successfully deleted"
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+ 
+---
+ 
+## Associate one or more Labels with a Project
+
+```http
+PUT /project/:id/labels
+```
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+  - Content-Type: application/json
+  - Body: 
+     ```json
+     [
+	{ "value" : "Label1"},
+	{ "value" : "Label2"}, 
+	{ "value" : "Label3"}
+    ]
+    ```
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "project location",
+        "details": "Label associated with the project"
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+---
+
+ ## Remove a Label from a Project
+
+```http
+DELETE project/:id/label/:label
+```
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - label - The label's value
+  - Content-Type: application/json
+  - Body: none
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+     {
+        "instance" : "project location",
+        "details": "Label removed from the project"
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+---
+
+## Associate Issue with a Project
+
+```http
+PUT /project/:id/issue
+```
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+  - Content-Type: application/json
+  - Body: 
+     ```json
+    {
+	"name" : { 
+		"value" : "Issue value"
+		
+	}
+}
+    ```
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "project location",
+        "details": "Issue associated with the project"
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+---
+
+
 
