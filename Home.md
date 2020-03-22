@@ -280,5 +280,119 @@ PUT /project/:id/issue
     - 404 (see Common Error Handling section)
 ---
 
+## Remove an Issue from a Project
+
+```http
+DELETE /project/:id/issue/:issueId
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - issueId - The issue identifier
+  - Content-Type: application/json
+  - Body: none
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+     {
+        "instance" : "project location",
+        "details": "Issue removed from the project"
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+---
+
+```http
+GET /project/:id/issue/:issueId
+```
+
+- Request:
+  - Body: none
+- Response:
+  - Success:
+    - Status code: 200
+    - Path parameters:
+     - id - The Project identifier
+     - issueId - The Issue identifier
+    - Content-Type: application/json
+    - Body example:
+
+    ```json
+        {
+            "name": {
+                "value": "issue name"
+            },
+            "allowedLabels": [
+                {
+                    "value": "label allowed"
+                }
+            ],
+            "id": "Issue UUID",
+            "state": "issue state",
+            "labels": [
+                   {"value" : "the allowed label"}
+               ],
+            "comments": [
+                {
+                    "value": "issue comment",
+                    "id": "Comment UUID",
+                    "date": "Comment post date"
+                },
+                {
+                    "value": "another issue comment",
+                    "id": "Another comment UUID",
+                    "date": "Comment post date"
+                },
+            ]
+        }
+
+
+- Errors:
+    - 400 and 404 (see Common Error Handling section)
+
+---
+
+
+
+
+## Associate Label with an Issue
+
+```http
+PUT /project/:id/issue/:issueId/label/:label
+```
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - issueId - The Issue identifier
+    - label - The label to associate
+  - Content-Type: application/json
+  - Body: 
+    none
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "Issue location",
+        "details": "Label associated with the Issue"
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+---
+
 
 
