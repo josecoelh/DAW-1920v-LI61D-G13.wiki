@@ -99,6 +99,7 @@ GET /project/:id
             ]
         }
     ]
+}
 
 
 - Errors:
