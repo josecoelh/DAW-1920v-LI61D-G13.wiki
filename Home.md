@@ -414,9 +414,7 @@ PUT project/:id/issue/:issueId
 
 ```json
     {
-	"name": {
-		"value" : "new Name"
-	}
+	"value" : "new Name"
     }
 ```
 
