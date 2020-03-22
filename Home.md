@@ -44,6 +44,8 @@ POST /project
 
 ---
 
+## Get a Project
+
 ```http
 GET /project/:id
 ```
@@ -307,7 +309,44 @@ DELETE /project/:id/issue/:issueId
 
   - Errors:
     - 404 (see Common Error Handling section)
+
+## Insert an Issue
+
+```http
+POST /project/:id/issue/:issueId
+```
+
+- Request:
+  - Content-Type: application/json
+  - Body:
+
+```json
+ {
+	"name": {
+		"value" : "Issue Name"
+	}
+}
+```
+
+- Response:
+  - Success:
+    - Status code: 201
+    - Headers:
+      - Location: `/githubPremium/project/:id/issue/:issueId`
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "Issue location",
+        "details": "Issue successfully created"
+      }
+    ```
+
 ---
+
+---
+## Get an Issue
 
 ```http
 GET /project/:id/issue/:issueId
@@ -359,10 +398,78 @@ GET /project/:id/issue/:issueId
 
 ---
 
+## Update an Issue
 
+```http
+PUT project/:id/issue/:issueId
+```
 
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - issueId - The issue identifier
+  - Content-Type: application/json
+  - Body:
 
-## Associate Label with an Issue
+```json
+    {
+	"name": {
+		"value" : "new Name"
+	}
+    }
+```
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "Issue location",
+        "details": "Issue successfully updated"
+      } 
+    ```
+
+  - Errors:
+    - 400 and 404 (see Common Error Handling section)
+
+---
+
+## Change an Issue state
+
+```http
+PUT project/:id/issue/:issueId/:state
+```
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - issueId - The issue identifier
+    - state - The new state
+  - Content-Type: application/json
+  - Body: none
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "Issue location",
+        "details": "Issue state successfully changed"
+      } 
+    ```
+
+  - Errors:
+    - 400 and 404 (see Common Error Handling section)
+
+---
+
+## Associate a Label with an Issue
 
 ```http
 PUT /project/:id/issue/:issueId/label/:label
@@ -393,6 +500,103 @@ PUT /project/:id/issue/:issueId/label/:label
   - Errors:
     - 404 (see Common Error Handling section)
 ---
+
+## Remove a Label from an Issue
+
+```http
+DELETE /project/:id/issue/:issueId/label/:label
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - issueId - The issue identifier
+    -label - the label to remove
+  - Content-Type: application/json
+  - Body: none
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+     {
+        "instance" : "Issue location",
+        "details": "Label removed from the Issue "
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+
+---
+
+## Associate a comment with an Issue
+
+```http
+PUT /project/:id/issue/:issueId/comment
+```
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - issueId - The Issue identifier
+  - Content-Type: application/json
+  - Body: 
+     ```json
+      {
+        "value": "Comment added"
+      }
+    ```
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+      {
+        "instance" : "Issue location",
+        "details": "Comment associated with the Issue"
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+---
+
+## Remove a Label from an Issue
+
+```http
+DELETE /project/:id/issue/:issueId/comment/:commentId
+
+- Request:
+  - Path parameters:
+    - id - The Project identifier
+    - issueId - The issue identifier
+    - commentId - the comment to remove
+  - Content-Type: application/json
+  - Body: none
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+     {
+        "instance" : "Issue location",
+        "details": "Comment removed from the Issue "
+      }
+    ```
+
+  - Errors:
+    - 404 (see Common Error Handling section)
+
+
 
 
 
