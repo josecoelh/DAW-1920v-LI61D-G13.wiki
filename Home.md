@@ -99,8 +99,7 @@ GET /project/:id
             ]
         }
     ]
-}
-    ```
+
 
 - Errors:
     - 400 and 404 (see Common Error Handling section)
