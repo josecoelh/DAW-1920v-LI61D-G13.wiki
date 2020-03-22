@@ -625,7 +625,7 @@ GET /project/:id/issue/:issueId/comment/:commentId
           "id": "Comment UUID",
           "date": "Comment post date"
        }
-```
+     ```
 
 
 - Errors:
