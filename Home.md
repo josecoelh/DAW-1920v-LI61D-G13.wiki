@@ -573,6 +573,7 @@ PUT /project/:id/issue/:issueId/comment
 
 ```http
 DELETE /project/:id/issue/:issueId/comment/:commentId
+```
 
 - Request:
   - Path parameters:
