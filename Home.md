@@ -4,27 +4,137 @@ The base part of the URI path for the API is `/githubPremium`
 
 The following sections describe each API endpoint.
 
-## project
+## Authorization
 
-Insert a project
+Logs an user
+```http
+PUT /login
+```
+- Request:
+  - Headers:
+   - Authorization : Basic (coded base64 username:password)
+
+- Response:
+  - status : 303
+  - Headers:
+   - Location : /projects
+- errors 401, see commom error section
+---
+
+Registers and logs a user in
 
 ```http
-POST /project
+PUT /register
 ```
+- Request:
+  - Headers:
+   - Authorization : Basic (coded base64 username:password)
 
+- Response:
+  - status : 303
+  - Headers:
+   - Location : /projects
+- errors 401, see commom error section
+
+
+
+
+
+---
+Retrieves all projects
+
+```http
+GET/projects
+```
 - Request:
   - Content-Type: application/json
   - Body:
 
 ```json
- {
-	"name": {
-		"value" : "Project Name"
-	},
-	"description" : {
-		"value" : "Project Description"
-	}
-}
+ [
+    {
+        "properties": {
+            "id": "project1 id",
+            "name": "project name",
+            "description": "project description"
+        },
+        "entities": [
+            {
+                "class": "Issues",
+                "rel": "This project's issues",
+                "href": "/githubPremium/projects/project1 id/issues"
+            },
+            {
+                "class": "Labels",
+                "rel": "This project's labels",
+                "href": "/githubPremium/projects/project1 id/labels"
+            }
+        ],
+        "actions": [
+            {
+                "name": "edit-project",
+                "method": "PUT",
+                "href": "/githubPremium/projects/project1 id"
+            },
+            {
+                "name": "delete-project",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/project1 id"
+            },
+            {
+                "name": "get-project",
+                "method": "GET",
+                "href": "/githubPremium/projects/project1 id"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/project1 id"
+            },
+{
+        "properties": {
+            "id": "project2 id",
+            "name": "project name",
+            "description": "project description"
+        },
+        "entities": [
+            {
+                "class": "Issues",
+                "rel": "This project's issues",
+                "href": "/githubPremium/projects/project2 id/issues"
+            },
+            {
+                "class": "Labels",
+                "rel": "This project's labels",
+                "href": "/githubPremium/projects/project2 id/labels"
+            }
+        ],
+        "actions": [
+            {
+                "name": "edit-project",
+                "method": "PUT",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "delete-project",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "get-project",
+                "method": "GET",
+                "href": "/githubPremium/projects/project2 id"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/project2 id"
+            }
+        ]
+    }
+]
 ```
 
 - Response:
@@ -41,13 +151,271 @@ POST /project
         "details": "Project successfully created"
       }
     ```
+  - errors : 403
+
+---
+Retrieves all issues from a given project
+
+```http
+GET/projects/projectID/issues
+```
+- Request:
+  - Content-Type: application/json
+  - Body: none
+
+
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Headers:
+      - Location: `/githubPremium/project/:id`
+    - Content-Type: application/json
+    - Body example: none
+ 
+ ```json
+ [
+    {
+        "properties": {
+            "id": "project1 id",
+            "name": "project name",
+            "description": "project description"
+        },
+        "entities": [
+            {
+                "class": "Issues",
+                "rel": "This project's issues",
+                "href": "/githubPremium/projects/project1 id/issues"
+            },
+            {
+                "class": "Labels",
+                "rel": "This project's labels",
+                "href": "/githubPremium/projects/project1 id/labels"
+            }
+        ],
+        "actions": [
+            {
+                "name": "edit-project",
+                "method": "PUT",
+                "href": "/githubPremium/projects/project1 id"
+            },
+            {
+                "name": "delete-project",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/project1 id"
+            },
+            {
+                "name": "get-project",
+                "method": "GET",
+                "href": "/githubPremium/projects/project1 id"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/project1 id"
+            },
+{
+        "properties": {
+            "id": "project2 id",
+            "name": "project name",
+            "description": "project description"
+        },
+        "entities": [
+            {
+                "class": "Issues",
+                "rel": "This project's issues",
+                "href": "/githubPremium/projects/project2 id/issues"
+            },
+            {
+                "class": "Labels",
+                "rel": "This project's labels",
+                "href": "/githubPremium/projects/project2 id/labels"
+            }
+        ],
+        "actions": [
+            {
+                "name": "edit-project",
+                "method": "PUT",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "delete-project",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "get-project",
+                "method": "GET",
+                "href": "/githubPremium/projects/project2 id"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/project2 id"
+            }
+        ]
+    }
+]
+```
+ - error: 403
+---
+Retrieves all Comments from an issue
+
+```http
+GET/projects/projectID/issues/issueId/comments
+```
+- Request:
+  - Content-Type: application/json
+  - Body: none
+
+
+
+- Response:
+  - Success:
+    - Status code: 200
+    - Headers:
+      - Location: `/githubPremium/project/:id`
+    - Content-Type: application/json
+    - Body example: none
+ 
+ ```json
+ [
+    {
+        "properties": {
+            "value": "comment",
+            "id": "commentId",
+            "date": "04/02/2020 04 03"
+        },
+        "actions": [
+            {
+                "name": "delete-comment",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/projectId/issues/issueId/comments/commentId"
+            },
+            {
+                "name": "get-comment",
+                "method": "GET",
+               "href": "/githubPremium/projects/projectId/issues/issueId/comments/commentId"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/projectId/issues/issueId/comments/commentId"
+            }
+        ]
+    },
+    {
+        "properties": {
+            "value": "teste",
+            "id": "commentId2",
+            "date": "04/02/2020 04 03"
+        },
+        "actions": [
+            {
+                "name": "delete-comment",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/projectId/issues/issueId/comments/commentId2"
+            },
+            {
+                "name": "get-comment",
+                "method": "GET",
+                "href": "/githubPremium/projects/projectId/issues/issueId/comments/commentId2"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/projectId/issues/issueId/comments/commentId2"
+            }
+        ]
+    }
+        ]
+    }
+]
+```
+ - error : 403
+---
+
+Insert a project
+
+```http
+POST /projects
+```
+
+- Request:
+  - Content-Type: application/json
+  - Body:
+
+```json
+ {
+	"name": "Project Name",
+	"description" :  "Project Description"
+	
+}
+```
+
+- Response:
+  - Success:
+    - Status code: 201
+    - Headers:
+      - Location: `/githubPremium/project/:id`
+    - Content-Type: application/json
+    - Body example:
+ 
+    ```json
+     {
+        "properties": {
+            "id": "project2 id",
+            "name": "project name",
+            "description": "project description"
+        },
+        "entities": [
+            {
+                "class": "Issues",
+                "rel": "This project's issues",
+                "href": "/githubPremium/projects/project2 id/issues"
+            },
+            {
+                "class": "Labels",
+                "rel": "This project's labels",
+                "href": "/githubPremium/projects/project2 id/labels"
+            }
+        ],
+        "actions": [
+            {
+                "name": "edit-project",
+                "method": "PUT",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "delete-project",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "get-project",
+                "method": "GET",
+                "href": "/githubPremium/projects/project2 id"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/project2 id"
+            }
+    ```
+- Errors:
+    - 400 and 403 (see Common Error Handling section)
 
 ---
 
 ## Get a Project
 
 ```http
-GET /project/:id
+GET /projects/:id
 ```
 
 - Request:
@@ -60,57 +428,56 @@ GET /project/:id
 
     ```json
      {
-    "name": {
-        "value": "project Name"
-    },
-    "description": {
-        "value": "Project description"
-    },
-    "id": "project UUID",
-    "labels": [
-        {
-            "value": "project label"
-        }
-    ],
-    "issues": [
-        {
-            "name": {
-                "value": "issue name"
+        "properties": {
+            "id": "project2 id",
+            "name": "project name",
+            "description": "project description"
+        },
+        "entities": [
+            {
+                "class": "Issues",
+                "rel": "This project's issues",
+                "href": "/githubPremium/projects/project2 id/issues"
             },
-            "allowedLabels": [
-                {
-                    "value": "label allowed"
-                }
-            ],
-            "id": "Issue UUID",
-            "state": "issue state",
-            "labels": [
-                   {"value" : "the allowed label"}
-               ],
-            "comments": [
-                {
-                    "value": "issue comment",
-                    "id": "Comment UUID",
-                    "date": "Comment post date"
-                },
-                {
-                    "value": "another issue comment",
-                    "id": "Another comment UUID",
-                    "date": "Comment post date"
-                },
-            ]
-        }
+            {
+                "class": "Labels",
+                "rel": "This project's labels",
+                "href": "/githubPremium/projects/project2 id/labels"
+            }
+        ],
+        "actions": [
+            {
+                "name": "edit-project",
+                "method": "PUT",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "delete-project",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "get-project",
+                "method": "GET",
+                "href": "/githubPremium/projects/project2 id"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/project2 id"
+            }
 
 
 - Errors:
-    - 400 and 404 (see Common Error Handling section)
+    - 400, 403 and 404 (see Common Error Handling section)
 
 ---
 
 ## Update a Group
 
 ```http
-PUT /project/:id
+PUT /projects/:id
 ```
 
 - Request:
@@ -121,12 +488,9 @@ PUT /project/:id
 
 ```json
     {
-	"name": {
-		"value" : "new Name"
-	}, 
-	"description": {
-		"value": "new Description"
-	}
+	"name":  "new Name"
+	, 
+	"description": "new Description"
 }
 
 ```
@@ -139,20 +503,56 @@ PUT /project/:id
  
     ```json
       {
-        "instance" : "project location",
-        "details": "Project successfully updated"
-      } 
+        "properties": {
+            "id": "project2 id",
+            "name": "project name",
+            "description": "project description"
+        },
+        "entities": [
+            {
+                "class": "Issues",
+                "rel": "This project's issues",
+                "href": "/githubPremium/projects/project2 id/issues"
+            },
+            {
+                "class": "Labels",
+                "rel": "This project's labels",
+                "href": "/githubPremium/projects/project2 id/labels"
+            }
+        ],
+        "actions": [
+            {
+                "name": "edit-project",
+                "method": "PUT",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "delete-project",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/project2 id"
+            },
+            {
+                "name": "get-project",
+                "method": "GET",
+                "href": "/githubPremium/projects/project2 id"
+            }
+        ],
+        "links": [
+            {
+                "rel": "self",
+                "href": "/githubPremium/projects/project2 id"
+            }
     ```
 
   - Errors:
-    - 400 and 404 (see Common Error Handling section)
+    - 400 , 403 and 404 (see Common Error Handling section)
 
 ---
 
 ## Delete a Project
 
 ```http
-DELETE /project/:id
+DELETE /projects/:id
 ```
 
 - Request:
@@ -168,21 +568,29 @@ DELETE /project/:id
     - Body example:
  
     ```json
-      {
-        "instance" : "project location",
-        "details": "Project successfully deleted"
-      }
+{
+    "details": {
+        "class": "[project]",
+        "description": "Project 568302e2-f893-4c6c-8534-d820b4263b62 successfully deleted"
+    },
+    "links": [
+        {
+            "rel": "all-projects",
+            "href": "/githubPremium/projects"
+        }
+    ]
+}
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 403 and 404 (see Common Error Handling section)
  
 ---
  
 ## Associate one or more Labels with a Project
 
 ```http
-PUT /project/:id/labels
+PUT /projects/:id/labels
 ```
 
 - Request:
@@ -192,9 +600,9 @@ PUT /project/:id/labels
   - Body: 
      ```json
      [
-	{ "value" : "Label1"},
-	{ "value" : "Label2"}, 
-	{ "value" : "Label3"}
+	 "Label1",
+	 "Label2", 
+	 "Label3"
     ]
     ```
 
@@ -205,20 +613,54 @@ PUT /project/:id/labels
     - Body example:
  
     ```json
-      {
-        "instance" : "project location",
-        "details": "Label associated with the project"
-      }
+      [
+    {
+        "properties": {
+            "identifier": "Label1"
+        },
+        "actions": [
+            {
+                "name": "delete-project-allowedlabel",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/3779a41b-7920-4f9c-b3aa-75d9302a1abe/labels/Label1"
+            }
+        ]
+    },
+    {
+        "properties": {
+            "identifier": "Label2"
+        },
+        "actions": [
+            {
+                "name": "delete-project-allowedlabel",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/3779a41b-7920-4f9c-b3aa-75d9302a1abe/labels/Label2"
+            
+        ]
+    },
+    {
+        "properties": {
+            "identifier": "Label3"
+        },
+        "actions": [
+            {
+                "name": "delete-project-allowedlabel",
+                "method": "DELETE",
+                "href": "/githubPremium/projects/3779a41b-7920-4f9c-b3aa-75d9302a1abe/labels/Label3"
+            }
+        ]
+    }
+]
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 403 and 404 (see Common Error Handling section)
 ---
 
  ## Remove a Label from a Project
 
 ```http
-DELETE project/:id/label/:label
+DELETE projects/:id/labels/:label
 ```
 
 - Request:
@@ -235,10 +677,18 @@ DELETE project/:id/label/:label
     - Body example:
  
     ```json
-     {
-        "instance" : "project location",
-        "details": "Label removed from the project"
-      }
+    {
+    "details": {
+        "class": "[label]",
+        "description": "Label v from from project project id successfully deleted"
+    },
+    "links": [
+        {
+            "rel": "project",
+            "href": "/githubPremium/projects/project id"
+        }
+    ]
+}
     ```
 
   - Errors:
@@ -248,7 +698,7 @@ DELETE project/:id/label/:label
 ## Associate Issue with a Project
 
 ```http
-PUT /project/:id/issue
+POST /projects/:id/issues
 ```
 
 - Request:
@@ -258,34 +708,71 @@ PUT /project/:id/issue
   - Body: 
      ```json
     {
-	"name" : { 
-		"value" : "Issue value"
-		
-	}
+	"name" : "name"
      }
     ```
 
 - Response:
   - Success:
-    - Status code: 200
+    - Status code: 201
     - Content-Type: application/json
     - Body example:
  
     ```json
-      {
-        "instance" : "project location",
-        "details": "Issue associated with the project"
-      }
+     {
+    "properties": {
+        "id": issue ID,
+        "name": "name",
+        "state": "OPEN",
+        "allowed labels": ""
+    },
+    "entities": [
+        {
+            "class": "Comments",
+            "rel": "Comments on this issue",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments"
+        },
+        {
+            "class": "Labels",
+            "rel": "This issues's labels",
+            "href": "/githubPremium/projects/project id/issues/issue id/labels"
+        }
+    ],
+    "actions": [
+        {
+            "name": "edit-issue",
+            "method": "PUT",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+        },
+        {
+            "name": "delete-issue",
+            "method": "DELETE",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+        },
+        {
+            "name": "get-issue",
+            "method": "GET",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+
+        }
+    ],
+    "links": [
+        {
+            "rel": "self",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+        }
+    ]
+}
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 400 and 403 and 404 (see Common Error Handling section)
 ---
 
 ## Remove an Issue from a Project
 
 ```http
-DELETE /project/:id/issue/:issueId
+DELETE /projects/:id/issues/:issueId
 ```
 
 - Request:
@@ -303,54 +790,29 @@ DELETE /project/:id/issue/:issueId
  
     ```json
      {
-        "instance" : "project location",
-        "details": "Issue removed from the project"
-      }
+    "details": {
+        "class": "[issue]",
+        "description": "Issue id from project project id successfully deleted"
+    },
+    "links": [
+        {
+            "rel": "project",
+            "href": "/githubPremium/projects/project id"
+        }
+    ]
+}
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 403 and 404 (see Common Error Handling section)
 
-## Insert an Issue
 
-```http
-POST /project/:id/issue
-```
-
-- Request:
-  - Content-Type: application/json
-  - Body:
-
-```json
- {
-	"name": {
-		"value" : "Issue Name"
-	}
-}
-```
-
-- Response:
-  - Success:
-    - Status code: 201
-    - Headers:
-      - Location: `/githubPremium/project/:id/issue/:issueId`
-    - Content-Type: application/json
-    - Body example:
- 
-    ```json
-      {
-        "instance" : "Issue location",
-        "details": "Issue successfully created"
-      }
-    ```
-
----
 
 ---
 ## Get an Issue
 
 ```http
-GET /project/:id/issue/:issueId
+GET /projects/:id/issues/:issueId
 ```
 
 - Request:
@@ -365,44 +827,62 @@ GET /project/:id/issue/:issueId
     - Body example:
 
     ```json
+         {
+    "properties": {
+        "id": issue ID,
+        "name": "name",
+        "state": "OPEN",
+        "allowed labels": ""
+    },
+    "entities": [
         {
-            "name": {
-                "value": "issue name"
-            },
-            "allowedLabels": [
-                {
-                    "value": "label allowed"
-                }
-            ],
-            "id": "Issue UUID",
-            "state": "issue state",
-            "labels": [
-                   {"value" : "the allowed label"}
-               ],
-            "comments": [
-                {
-                    "value": "issue comment",
-                    "id": "Comment UUID",
-                    "date": "Comment post date"
-                },
-                {
-                    "value": "another issue comment",
-                    "id": "Another comment UUID",
-                    "date": "Comment post date"
-                },
-            ]
+            "class": "Comments",
+            "rel": "Comments on this issue",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments"
+        },
+        {
+            "class": "Labels",
+            "rel": "This issues's labels",
+            "href": "/githubPremium/projects/project id/issues/issue id/labels"
         }
+    ],
+    "actions": [
+        {
+            "name": "edit-issue",
+            "method": "PUT",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+        },
+        {
+            "name": "delete-issue",
+            "method": "DELETE",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+        },
+        {
+            "name": "get-issue",
+            "method": "GET",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+
+        }
+    ],
+    "links": [
+        {
+            "rel": "self",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+        }
+    ]
+}
+```
 
 
 - Errors:
-    - 400 and 404 (see Common Error Handling section)
+    - 400, 403 and 404 (see Common Error Handling section)
 
 ---
 
 ## Update an Issue
 
 ```http
-PUT project/:id/issue/:issueId
+PUT projects/:id/issues/:issueId
 ```
 
 - Request:
@@ -414,7 +894,9 @@ PUT project/:id/issue/:issueId
 
 ```json
     {
-	"value" : "new Name"
+	"name" : "new Name",
+        "state" : STATE
+        // This parameters are optional but at least one is required 
     }
 ```
 
@@ -432,46 +914,14 @@ PUT project/:id/issue/:issueId
     ```
 
   - Errors:
-    - 400 and 404 (see Common Error Handling section)
-
----
-
-## Change an Issue state
-
-```http
-PUT project/:id/issue/:issueId/:state
-```
-
-- Request:
-  - Path parameters:
-    - id - The Project identifier
-    - issueId - The issue identifier
-    - state - The new state
-  - Content-Type: application/json
-  - Body: none
-
-- Response:
-  - Success:
-    - Status code: 200
-    - Content-Type: application/json
-    - Body example:
- 
-    ```json
-      {
-        "instance" : "Issue location",
-        "details": "Issue state successfully changed"
-      } 
-    ```
-
-  - Errors:
-    - 400 and 404 (see Common Error Handling section)
+    - 400, 403 and 404 (see Common Error Handling section)
 
 ---
 
 ## Associate a Label with an Issue
 
 ```http
-PUT /project/:id/issue/:issueId/label/:label
+PUT /projects/:id/issues/:issueId/labels/:label
 ```
 
 - Request:
@@ -491,19 +941,27 @@ PUT /project/:id/issue/:issueId/label/:label
  
     ```json
       {
-        "instance" : "Issue location",
-        "details": "Label associated with the Issue"
-      }
+    "properties": {
+        "identifier": "new Label"
+    },
+    "actions": [
+        {
+            "name": "delete-issue-label",
+            "method": "DELETE",
+            "href": "/githubPremium/projects/project id/issues/issue id/labels/new Label"
+        }
+    ]
+}
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 403, 404 (see Common Error Handling section)
 ---
 
 ## Remove a Label from an Issue
 
 ```http
-DELETE /project/:id/issue/:issueId/label/:label
+DELETE /projects/:id/issues/:issueId/labels/:label
 ```
 
 - Request:
@@ -522,20 +980,28 @@ DELETE /project/:id/issue/:issueId/label/:label
  
     ```json
      {
-        "instance" : "Issue location",
-        "details": "Label removed from the Issue "
-      }
+    "details": {
+        "class": "[label]",
+        "description": "Label from the issue issue id successfully deleted"
+    },
+    "links": [
+        {
+            "rel": "issue",
+            "href": "/githubPremium/projects/project id/issues/issue id"
+        }
+    ]
+}
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 403, 404 (see Common Error Handling section)
 
 ---
 
 ## Associate a comment with an Issue
 
 ```http
-PUT /project/:id/issue/:issueId/comment
+PUT /projects/:id/issues/:issueId/comments
 ```
 
 - Request:
@@ -557,20 +1023,41 @@ PUT /project/:id/issue/:issueId/comment
     - Body example:
  
     ```json
-      {
-        "instance" : "Issue location",
-        "details": "Comment associated with the Issue"
-      }
+     {
+    "properties": {
+        "value": "Comment added",
+        "id": "comment id",
+        "date": "16/04/2020 18 17"
+    },
+    "actions": [
+        {
+            "name": "delete-comment",
+            "method": "DELETE",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments/comment id"
+        },
+        {
+            "name": "get-comment",
+            "method": "GET",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments/comment id"
+        }
+    ],
+    "links": [
+        {
+            "rel": "self",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments/comment id"
+        }
+    ]
+}
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 403, 404 (see Common Error Handling section)
 ---
 
 ## Remove a comment from an Issue
 
 ```http
-DELETE /project/:id/issue/:issueId/comment/:commentId
+DELETE /projects/:id/issues/:issueId/comments/:commentId
 ```
 
 - Request:
@@ -589,20 +1076,28 @@ DELETE /project/:id/issue/:issueId/comment/:commentId
  
     ```json
      {
-        "instance" : "Issue location",
-        "details": "Comment removed from the Issue "
-      }
+    "details": {
+        "class": "[comment]",
+        "description": "Comment comment id from issue issue id successfully deleted"
+    },
+    "links": [
+        {
+            "rel": "issue",
+            "href": "/githubPremium/projects/comment id/issues/issue id"
+        }
+    ]
+}
     ```
 
   - Errors:
-    - 404 (see Common Error Handling section)
+    - 403, 404 (see Common Error Handling section)
 
 ---
 
 ## Get a Comment
 
 ```http
-GET /project/:id/issue/:issueId/comment/:commentId
+GET /projects/:id/issues/:issueId/comments/:commentId
 ```
 
 - Request:
@@ -619,18 +1114,37 @@ GET /project/:id/issue/:issueId/comment/:commentId
 
     ```json
      {
-          "value": "issue comment",
-          "id": "Comment UUID",
-          "date": "Comment post date"
-       }
+    "properties": {
+        "value": "Comment",
+        "id": "comment id",
+        "date": "16/04/2020 18 17"
+    },
+    "actions": [
+        {
+            "name": "delete-comment",
+            "method": "DELETE",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments/comment id"
+        },
+        {
+            "name": "get-comment",
+            "method": "GET",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments/comment id"
+        }
+    ],
+    "links": [
+        {
+            "rel": "self",
+            "href": "/githubPremium/projects/project id/issues/issue id/comments/comment id"
+        }
+    ]
+}
      ```
 
 
 - Errors:
-    - 400 and 404 (see Common Error Handling section)
+    - 400, 403 and 404 (see Common Error Handling section)
 
 ---
-
 ## Common Error Handling
 
 This section describes the error handling that is done in every endpoint that produces these erros. This is presented in a separate section to avoid repeating these descriptions wherever it applies.
@@ -645,9 +1159,29 @@ Every time the request contains a URI with and invalid QueryString or a Body wit
 
   ```json
       {
-       TODO
-      }
+    "timestamp": timestamp,
+    "status": 400,
+    "error": "Bad Request",
+    "message": "message with the error"
+}
   ```
+
+### 403 - Unauthorized
+
+Every time the user tries accessing a resource that does not belong to him.
+
+- Body:
+
+  ```json
+    {
+    "timestamp": 1587058710571,
+    "status": 403,
+    "error": "Forbidden",
+    "message": "You're not authorized to access this resource.",
+    "path": "resource to which the user does not have access"
+}
+  ```
+
 
 ### 404 - Not found
 
@@ -656,9 +1190,13 @@ Every time the request contains a URI for a resource not managed by the API, the
 - Body:
 
   ```json
-      {
-       TODO
-      }
+     {
+    "type": "https://github.com/josecoelh/DAW-1920v-LI61D-G13/wiki",
+    "title": "Not Found",
+    "detail": "Resource not found",
+    "status": 404,
+    "location": resource that was attempted to be accessed"
+}
   ```
 
 
