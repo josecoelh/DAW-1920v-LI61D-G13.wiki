@@ -1157,14 +1157,14 @@ Every time the request contains a URI with and invalid QueryString or a Body wit
 
 - Body:
 
-  ```json
+```json
       {
-    "timestamp": timestamp,
+    "timestamp": "timestamp",
     "status": 400,
     "error": "Bad Request",
     "message": "message with the error"
-}
-  ```
+     }
+```
 
 ### 403 - Unauthorized
 
@@ -1172,7 +1172,7 @@ Every time the user tries accessing a resource that does not belong to him.
 
 - Body:
 
-  ```json
+```json
     {
     "timestamp": 1587058710571,
     "status": 403,
@@ -1180,7 +1180,7 @@ Every time the user tries accessing a resource that does not belong to him.
     "message": "You're not authorized to access this resource.",
     "path": "resource to which the user does not have access"
 }
-  ```
+```
 
 
 ### 404 - Not found
