@@ -44,10 +44,13 @@ PUT /register
 Retrieves all projects
 
 ```http
-GET/projects
+GET/projects?page=PageNumber&size=SizeNumber
 ```
 - Request:
   - Content-Type: application/json
+  - Query Parameters:
+   - page = the page of the result
+   - size: the number of elements to be shown by page
   - Body:
 
 ```json
@@ -157,10 +160,13 @@ GET/projects
 Retrieves all issues from a given project
 
 ```http
-GET/projects/projectID/issues
+GET/projects/projectID/issues?page=Page&size=Size
 ```
 - Request:
   - Content-Type: application/json
+  - Query Parameters:
+   - page = the page of the result
+   - size: the number of elements to be shown by page
   - Body: none
 
 
@@ -264,10 +270,13 @@ GET/projects/projectID/issues
 Retrieves all Comments from an issue
 
 ```http
-GET/projects/projectID/issues/issueId/comments
+GET/projects/projectID/issues/issueId/comments?page=Page&size=Size
 ```
 - Request:
   - Content-Type: application/json
+  - Query Parameters:
+   - page = the page of the result
+   - size: the number of elements to be shown by page
   - Body: none
 
 
