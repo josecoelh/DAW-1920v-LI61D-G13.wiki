@@ -49,8 +49,8 @@ GET/projects?page=PageNumber&size=SizeNumber
 - Request:
   - Content-Type: application/json
   - Query Parameters:
-   - page = the page of the result
-   - size: the number of elements to be shown by page
+    - page: the page of the result
+    - size: the number of elements to be shown by page
   - Body:
 
 ```json
@@ -160,13 +160,13 @@ GET/projects?page=PageNumber&size=SizeNumber
 Retrieves all issues from a given project
 
 ```http
-GET/projects/projectID/issues?page=Page&size=Size
+GET/projects/projectID/issues?page=PageNumber&size=SizeNumber
 ```
 - Request:
   - Content-Type: application/json
   - Query Parameters:
-   - page = the page of the result
-   - size: the number of elements to be shown by page
+    - page: the page of the result
+    - size: the number of elements to be shown by page
   - Body: none
 
 
@@ -270,13 +270,13 @@ GET/projects/projectID/issues?page=Page&size=Size
 Retrieves all Comments from an issue
 
 ```http
-GET/projects/projectID/issues/issueId/comments?page=Page&size=Size
+GET/projects/projectID/issues/issueId/comments?page=PageNumber&size=SizeNumber
 ```
 - Request:
   - Content-Type: application/json
   - Query Parameters:
-   - page = the page of the result
-   - size: the number of elements to be shown by page
+    - page: the page of the result
+    - size: the number of elements to be shown by page
   - Body: none
 
 
